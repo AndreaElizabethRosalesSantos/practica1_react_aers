@@ -1,62 +1,32 @@
 import { useState } from 'react'
 import './App.css'
+import './App.css'
 
 function App() {
   const nombre = "Elizabeth";
   const carrera = "Ingeniería en Sistemas";
   const edad = 23;
 
-  const mensaje = edad >= 18 ? "Mayor de edad" : "Menor de edad";
-  const esMayor = edad >= 18;
+  const mensaje = edad >= 18 ? "Eres Mayor de edad" : "Eres Menor de edad";
 
   return (
-    <div className="page">
-      <div className="card">
+    <div className="contenedor">
 
-        {/* Encabezado decorativo */}
-        <div className="card__header">
-          <span className="card__header-label">Perfil Estudiantil</span>
-          <h1 className="card__title">Mi perfil</h1>
-        </div>
+      <div className="tarjeta">
+        <h1>Mi perfil</h1>
 
-        {/* Avatar */}
-        <div className="card__avatar-wrapper">
-          <img
-            src="/imagenes/yo.jpeg"
-            alt="Mi foto"
-            className="card__avatar"
-          />
-          <div className="card__avatar-ring" />
-        </div>
+        <img
+          src="/imagenes/yo.jpeg"
+          alt="Mi foto"
+          className="imagen"
+        />
 
-        {/* Nombre destacado */}
-        <p className="card__name">{nombre}</p>
-        <p className="card__career">{carrera}</p>
-
-        <div className="card__divider" />
-
-        {/* Info */}
-        <div className="card__info">
-          <div className="card__row">
-            <span className="card__label">Nombre</span>
-            <span className="card__value">{nombre}</span>
-          </div>
-          <div className="card__row">
-            <span className="card__label">Carrera</span>
-            <span className="card__value">{carrera}</span>
-          </div>
-          <div className="card__row">
-            <span className="card__label">Edad</span>
-            <span className="card__value">{edad} años</span>
-          </div>
-        </div>
-
-        {/* Badge */}
-        <span className={`card__badge ${esMayor ? 'card__badge--mayor' : 'card__badge--menor'}`}>
-          {mensaje}
-        </span>
-
+        <p><strong>Nombre:</strong> {nombre}</p>
+        <p><strong>Carrera:</strong> {carrera}</p>
+        <p><strong>Edad:</strong> {edad}</p>
+        <p>{mensaje}</p>
       </div>
+
     </div>
   );
 }

@@ -1,238 +1,175 @@
 /* ============================================
-   App.css — Perfil Card · Estilo Moderno
+   App.css — Perfil Card · Glassmorphism
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Nunito:wght@300;400;500&display=swap');
 
 /* ── Variables ───────────────────────────── */
 :root {
-  --bg:           #0f0f13;
-  --card-bg:      #18181f;
-  --card-border:  #2e2e3a;
-  --accent:       #a78bfa;
-  --accent-2:     #f472b6;
-  --text-light:   #f1f0f5;
-  --text-mid:     #9d9ab0;
-  --text-dim:     #5c5a6e;
-  --radius:       24px;
-  --shadow:       0 24px 60px rgba(0, 0, 0, 0.5);
+  --grad-1:     #f953c6;
+  --grad-2:     #b91d73;
+  --grad-3:     #4facfe;
+  --grad-4:     #00f2fe;
+  --glass-bg:   rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --text-white: #ffffff;
+  --text-soft:  rgba(255, 255, 255, 0.75);
+  --text-dim:   rgba(255, 255, 255, 0.5);
+  --shadow:     0 20px 60px rgba(0, 0, 0, 0.3);
+  --radius:     24px;
 }
 
-/* ── Reset básico ────────────────────────── */
+/* ── Reset ───────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* ── Fondo de página ─────────────────────── */
-.page {
+/* ── Body / fondo animado ────────────────── */
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ── Contenedor ──────────────────────────── */
+.contenedor {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(167, 139, 250, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 75% 70%, rgba(244, 114, 182, 0.10) 0%, transparent 70%);
-  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(-45deg, #f953c6, #b91d73, #4facfe, #00f2fe);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
 }
 
-/* ── Card ────────────────────────────────── */
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* ── Tarjeta glassmorphism ───────────────── */
+.tarjeta {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  padding: 36px 32px 32px;
-  width: 340px;
+  padding: 40px 32px 36px;
+  width: 320px;
   text-align: center;
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
-  animation: cardIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* borde degradado */
-.card::before {
+/* brillo superior */
+.tarjeta::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
-  padding: 1.5px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+}
+
+/* círculo decorativo fondo */
+.tarjeta::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
   pointer-events: none;
 }
 
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
 @keyframes cardIn {
-  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
   to   { opacity: 1; transform: translateY(0)    scale(1);    }
 }
 
-/* ── Header ──────────────────────────────── */
-.card__header {
-  margin-bottom: 24px;
-}
-
-.card__header-label {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  opacity: 0.8;
-}
-
-.card__title {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.9rem;
-  font-weight: 800;
-  color: var(--text-light);
-  line-height: 1.1;
-  margin-top: 4px;
-  background: linear-gradient(135deg, #fff 30%, var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Avatar ──────────────────────────────── */
-.card__avatar-wrapper {
-  position: relative;
-  display: inline-block;
-  margin-bottom: 16px;
-}
-
-.card__avatar {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
+/* ── Imagen ──────────────────────────────── */
+.imagen {
+  width: 130px;
+  height: 130px;
   object-fit: cover;
-  display: block;
-  position: relative;
-  z-index: 1;
-  transition: transform 0.35s ease;
-}
-
-.card__avatar:hover {
-  transform: scale(1.06);
-}
-
-/* anillo giratorio */
-.card__avatar-ring {
-  position: absolute;
-  inset: -5px;
   border-radius: 50%;
-  background: conic-gradient(var(--accent), var(--accent-2), var(--accent));
-  animation: spin 4s linear infinite;
-  z-index: 0;
+  margin-bottom: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.1), 0 8px 24px rgba(0,0,0,0.2);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.card__avatar-ring::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: var(--card-bg);
+.imagen:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.18), 0 12px 30px rgba(0,0,0,0.25);
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* ── Nombre y carrera ────────────────────── */
-.card__name {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-light);
-  margin-bottom: 4px;
-}
-
-.card__career {
-  font-size: 0.8rem;
-  color: var(--text-mid);
+/* ── Título ──────────────────────────────── */
+h1 {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: 0.03em;
   margin-bottom: 20px;
-  font-weight: 300;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 
-/* ── Divider ─────────────────────────────── */
-.card__divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--card-border), transparent);
-  margin-bottom: 20px;
-}
-
-/* ── Info rows ───────────────────────────── */
-.card__info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.card__row {
+/* ── Párrafos ────────────────────────────── */
+p {
+  margin: 8px 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
   animation: rowIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.card__row:nth-child(1) { animation-delay: 0.15s; }
-.card__row:nth-child(2) { animation-delay: 0.25s; }
-.card__row:nth-child(3) { animation-delay: 0.35s; }
+p:nth-of-type(1) { animation-delay: 0.1s; }
+p:nth-of-type(2) { animation-delay: 0.2s; }
+p:nth-of-type(3) { animation-delay: 0.3s; }
+
+/* último párrafo (mensaje) como badge */
+p:last-of-type {
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--text-white);
+  border-radius: 999px;
+  margin-top: 14px;
+  padding: 9px 20px;
+  animation-delay: 0.4s;
+}
 
 @keyframes rowIn {
-  from { opacity: 0; transform: translateX(-10px); }
+  from { opacity: 0; transform: translateX(-12px); }
   to   { opacity: 1; transform: translateX(0);     }
 }
 
-.card__label {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+/* ── Strong (etiquetas) ──────────────────── */
+strong {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-.card__value {
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: var(--text-light);
-}
-
-/* ── Badge ───────────────────────────────── */
-.card__badge {
-  display: inline-block;
-  padding: 7px 22px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  animation: badgeIn 0.5s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.card__badge--mayor {
-  background: linear-gradient(135deg, #7c3aed, var(--accent));
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(167, 139, 250, 0.35);
-}
-
-.card__badge--menor {
-  background: linear-gradient(135deg, #be185d, var(--accent-2));
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(244, 114, 182, 0.35);
-}
-
-@keyframes badgeIn {
-  from { opacity: 0; transform: scale(0.8); }
-  to   { opacity: 1; transform: scale(1);   }
+  color: rgba(255, 255, 255, 0.45);
 }
